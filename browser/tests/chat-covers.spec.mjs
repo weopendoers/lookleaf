@@ -116,7 +116,7 @@ test('it outlasts removed photos, a lock and another screen', async ({ page }) =
 test('a second tab with the same question neither sends the photo nor forgets the cover', async ({ page, context }) => {
   await start(page, RED, GREEN)
   await settled(page)
-  const other = await secondTab(page, context)
+  const other = await secondTab(context)
   await expect(tiles(other)).toHaveCount(2)
   await open(page, 1)
   await drag(page)
@@ -143,7 +143,7 @@ async function blockedIn(other) {
 test('a cover that begins after Cancel in the other tab holds the photo there', async ({ page, context }) => {
   await start(page, RED)
   await settled(page)
-  const other = await secondTab(page, context)
+  const other = await secondTab(context)
   await expect(tiles(other)).toHaveCount(1)
   await open(other, 1)
   await close(other, 'Cancel')
@@ -161,7 +161,7 @@ test('a cover that begins after Cancel in the other tab holds the photo there', 
 test('a cover that goes on after the other tab used the photo as it was holds it there', async ({ page, context }) => {
   await start(page, RED)
   await leaveOpen(page, 1)
-  const other = await secondTab(page, context)
+  const other = await secondTab(context)
   await expect(undone(other)).toBeVisible()
   await named(other, 'Use the original').click()
   await expect(undone(other)).toBeHidden()
@@ -175,7 +175,7 @@ test('a cover that goes on after the other tab used the photo as it was holds it
 test('using the photo as it was does not settle a cover that began in the other tab meanwhile', async ({ page, context }) => {
   await start(page, RED)
   await leaveOpen(page, 1)
-  const other = await secondTab(page, context)
+  const other = await secondTab(context)
   await expect(undone(other)).toBeVisible()
   await page.bringToFront()
   await named(page, 'Finish').click()

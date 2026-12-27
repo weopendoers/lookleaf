@@ -228,7 +228,7 @@ test('an unfinished question stays with its conversation', async ({ page }) => {
 
 test('sending in one tab leaves another question in the other tab alone', async ({ page, context }) => {
   await startChat(page)
-  const other = await secondTab(page, context)
+  const other = await secondTab(context)
   await box(page).fill('From tab one')
   await settled(page)
   await box(other).fill('From tab two')
@@ -249,7 +249,7 @@ test('a question that was sent in one tab is finished in the other', async ({ pa
   await box(page).fill('In both tabs')
   await expect(tiles(page)).toHaveCount(1)
   await settled(page)
-  const other = await secondTab(page, context)
+  const other = await secondTab(context)
   await expect(box(other)).toHaveValue('In both tabs')
   await send(page).click()
   await asked(page, 1)
@@ -261,7 +261,7 @@ test('other words in the second tab stay as a question of their own', async ({ p
   await startChat(page)
   await box(page).fill('In both tabs')
   await settled(page)
-  const other = await secondTab(page, context)
+  const other = await secondTab(context)
   await expect(box(other)).toHaveValue('In both tabs')
   await box(other).fill('In both tabs, and more')
   await send(page).click()

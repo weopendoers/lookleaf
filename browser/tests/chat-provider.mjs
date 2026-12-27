@@ -103,7 +103,7 @@ export async function startChat(page, { ask = false, key = true, url } = {}) {
 
 export const settled = page => page.waitForTimeout(600) // the draft is written
 // The same journal in another tab, with a provider of its own.
-export async function secondTab(page, context) {
+export async function secondTab(context) {
   const other = await context.newPage()
   await pretendOpenAI(other)
   await other.goto('/')

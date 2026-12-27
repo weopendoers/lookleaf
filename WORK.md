@@ -13,7 +13,8 @@ Updated 2026-12-27.
 
 ## Source and next checks
 
-- **Maintenance, 2026-12-27.** Removed unused bindings and a redundant sync assignment. Clarified offline access and local settings in the plan. `npm run verify` passed all 399 tests, including edits while preparing a simulated Drive upload, and verified the build. Browser checks for first setup, Chat drafts and the demo remain open.
+- **Maintenance, 2026-12-27.** Removed unused bindings and a redundant sync assignment. Clarified offline access and local settings in the plan. `npm run verify` passed all 399 tests, including edits while preparing a simulated Drive upload, and verified the build. The lead checked the demo Journal in the in-app browser at 390 and 1280 CSS px. At both widths, new and existing chats kept separate drafts after switching tabs.
+- **Chat tests, 2026-12-27.** Removed the unused page argument from `secondTab` and all seven calls. Syntax checks and a simulated browser context passed. First Google setup and real multi-tab behavior remain unverified in this review.
 - **OpenDoers folder:** a first journal with Google [asks once](docs/data.md#google-drive) whether the person also uses Hair Stills or Menumoir, because Google hides the folder those apps made. The owner chose this over one Google Cloud project for all apps. Not yet tried with the real Google.
 - **Documentation review, 2026-12-26.** [Rollback checks](docs/release.md#go-back-or-repair) now include sign-in and old readers. The format 1 validators at `18d3874` and `ca7461d` accepted a fictional control journal but rejected it with one unknown setting. The validators at `298b69b` and `e264165` accepted both. This tests the reader only.
 - **Next:** keep colors local while devices or recovery still need the [earlier readers](docs/data.md#changing-the-format).
