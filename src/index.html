@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Lookleaf">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-for="light">
+<meta name="theme-color" content="#0e1312" media="(prefers-color-scheme: dark)" data-for="dark">
+<script src="./theme.js"></script>
+<meta name="description" content="A private outfit journal you can talk to.">
+<title>Lookleaf</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="./bodoni-moda.woff2" crossorigin>
+<link rel="stylesheet" href="./icons.css">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./entry/entry.css">
+<link rel="stylesheet" href="./screens/chat/chat.css">
+<link rel="stylesheet" href="./screens/pictures.css">
+<link rel="stylesheet" href="./screens/capture/capture.css">
+<link rel="stylesheet" href="./screens/journal/journal.css">
+<link rel="stylesheet" href="./screens/settings/settings.css">
+<link rel="stylesheet" href="./screens/trends/trends.css">
+<script type="module" src="./app/app.mjs"></script>
+</head>
+<body>
+<header id="bar"></header>
+<div id="demo" role="region" aria-label="Demo" hidden></div>
+<div id="update" class="notice" role="region" aria-label="App update" hidden></div>
+<main id="main"><p class="hint">Opening Lookleaf…</p><noscript>Turn on JavaScript to use Lookleaf.</noscript></main>
+<nav id="tabs" aria-label="Main" hidden></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="./check.js"></script>
+</body>
+</html>

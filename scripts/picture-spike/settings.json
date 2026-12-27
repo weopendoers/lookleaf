@@ -1,0 +1,6 @@
+{
+  "cheap": { "model": "gpt-image-2.5-flare", "quality": "low" },
+  "better": { "model": "gpt-image-2.6-sunburst", "quality": "medium", "complexity": "low" },
+  "betterInspiration": { "model": "gpt-image-2.6-sunburst", "quality": "medium" },
+  "repeats": ["p1-c", "p3-b", "p5-a", "p6-b"]
+}

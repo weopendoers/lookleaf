@@ -1,0 +1,26 @@
+/* The start, the lock screen and what they lead to. The large name above them
+   belongs to the shell in style.css. */
+.way { display: grid; gap: 0.4rem; }
+.way .hint { font-size: var(--small); } /* One line on a small phone, also in wide letters. */
+.ways { display: grid; gap: 0.75rem; }
+.ways button, .entry > .primary, .create form > button, .unlock form > button { justify-self: stretch; }
+.ways button { width: 100%; }
+.i-play { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M6.5 4v16L20 12z'/%3E%3C/svg%3E"); }
+.links { display: flex; align-items: center; justify-content: space-between; }
+.links > * { display: inline-flex; align-items: center; min-width: var(--target); min-height: var(--target); color: var(--soft); font-size: var(--small); }
+.links button { justify-content: flex-start; }
+.links .privacy { justify-content: flex-end; }
+.account { justify-content: space-between; column-gap: 1rem; row-gap: 0; }
+.account > .hint { min-width: 0; overflow-wrap: anywhere; }
+/* Creating a journal fits on a phone without scrolling, also with Google Drive. */
+.create { gap: 0.6rem; }
+body:has(.create) { padding-bottom: env(safe-area-inset-bottom); } /* No tabs here. */
+body:has(.create) main { padding-bottom: 0.7rem; }
+.create .between > button { min-height: var(--target); }
+.create h1 { font-size: 2.2rem; }
+/* A whole address stays in one line, also in wide letters. */
+.create .account { font-size: var(--small); }
+.create .account > .hint { flex: 1 1 9rem; font-size: inherit; }
+.create form, .create form .stack { gap: 0.6rem; }
+.create .photos { grid-template-columns: auto 1fr; gap: 0 1.5rem; }
+.create .photos > .hint { grid-column: 1 / -1; min-height: 2lh; }

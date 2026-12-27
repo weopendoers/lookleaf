@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Where Lookleaf keeps your looks and photos, who can see them, and what goes to OpenAI if you ask AI.">
+<title>How your data is handled · Lookleaf</title>
+<script src="./theme.js"></script>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="stylesheet" href="./icons.css">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app/leave.mjs"></script>
+</head>
+<body>
+<header id="bar"><div class="brand" translate="no">
+<a class="home" href="./"><img src="./logo.svg" alt="" width="35" height="40">Lookleaf</a>
+<a class="credit" href="https://weopendoers.org/" target="_blank" rel="noopener noreferrer" aria-label="by OpenDoers (opens in a new tab)">by OpenDoers</a>
+</div></header>
+<main class="screen">
+<p><a href="./">Open Lookleaf</a></p>
+<h1>How your data is handled</h1>
+<p>Lookleaf is a private outfit journal you can talk to.</p>
+<p class="hint">For version 0.1. Updated December 26, 2026.</p>
+<section><h2>In short</h2>
+<ul>
+<li><strong>Where it is:</strong> in this browser on this device<!-- drive -->, and in your Google Drive if you connect it<!-- /drive -->.</li>
+<li><strong>Who can see it:</strong> only someone who can unlock your journal. OpenDoers, which makes Lookleaf, cannot.<!-- drive --> If you keep ordinary pictures in Google Drive, anyone who gets into your Google account can open those and see their dates.<!-- /drive --></li>
+<li><strong>What goes to OpenAI:</strong> nothing, until you ask AI. Then your question, the photos you chose, and what you wrote about them and about yourself.</li>
+<li><strong>What it costs:</strong> Lookleaf is free. OpenAI charges the owner of the key for each question, rating and picture.</li>
+<li><strong>How to delete:</strong> a look in Journal, a conversation in Chat, the whole journal on this device in Settings.<!-- drive --> Your files in Google Drive and the journal on other devices stay until you delete them there.<!-- /drive --></li>
+</ul>
+<p>The details follow.</p></section>
+<section><h2>On this device</h2>
+<p>Your looks, photos and settings are encrypted, which means that they are stored in a form nobody can read without your password. Nobody can reset that password. If you clear this browser’s data or lose the device, the journal is gone, unless you have a backup<!-- drive --> or it is synced with Google Drive<!-- /drive -->.</p>
+<p>Only a few technical values are not encrypted, such as a random number for the journal, the colors you chose and when you put off an update.</p>
+<p>If you turn on unlocking with this device, your fingerprint, face or device code opens the journal here too. Anyone else who knows the device code can then open it. Lookleaf gets no fingerprint and no picture of your face.</p>
+<p>A backup is one file with your whole journal. It needs the password you had when you made it.</p>
+<p>Photos are saved again as new pictures. Details that a camera adds to a file, such as the place, are not kept.</p>
+<p>A look, a question, or a change to a look or to something AI remembers that you have not finished is kept as an encrypted draft on this device. It is not in backups<!-- drive --> or in Google Drive<!-- /drive -->.</p>
+<p>The journal locks when you close the page or open its address again, when you choose Lock now and, unless you turn that off, after a time without use. A refresh keeps it open. For that, the tab keeps a pass in this browser, which works for 30 seconds. If you go to another website in the same tab, the pass stays until the tab closes or shows Lookleaf again, and an expert with access to this device could open the journal with it. On a shared device, choose Lock now before you leave.</p></section>
+<section><h2>OpenAI, if you ask AI</h2>
+<p>AI works only with your own OpenAI key. Your browser sends each request straight to OpenAI, a separate company, and OpenAI charges your account there. OpenDoers does not see your key, your photos, your questions or the replies. Without a key, nothing goes to OpenAI.</p>
+<p>No question, rating or picture is sent until you tap a button for it. Lookleaf first tells you what goes along and asks. You can turn that notice off, and on again in Settings.</p>
+<ul>
+<li><strong>A question in Chat</strong> sends your words, today’s date, the photos in the question as smaller copies, and the latest earlier messages of the conversation. If a photo belongs to a look in your journal, its date and your note go along too. So does what is on the About Me page, unless you leave it out of the conversation. Tap “What is sent?” to read all of it.</li>
+<li><strong>A rating in Trends</strong> sends a smaller copy of one photo of each look, together with the text of your own trend. Dates and notes stay here.</li>
+<li><strong>Another outfit on your photo</strong> sends a copy of the whole photo and your wish. First you confirm that the photos you change show you and that you are an adult. <strong>An outfit idea</strong> sends your wish and what is on the About Me page, unless you leave it out.</li>
+<li><strong>Checking your key</strong> sends only the key. This happens when you add or check it, and after a request that got no answer.</li>
+</ul>
+<p>OpenAI also receives ordinary connection data, such as your IP address. OpenAI says it does not train its AI with what you send unless you allowed that in your account. It may keep it to check for misuse, often up to 30 days, sometimes longer. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">OpenAI explains this here</a>. Lookleaf cannot take back what was sent.</p>
+<p>Conversations, your trends and their ratings, and what you let AI remember are kept encrypted in your journal. Photos that were only asked about, and pictures made by AI, stay encrypted on this device until you delete their conversation. If you save one to the Journal, it is kept like your other photos.</p>
+<p>You choose where your key is kept: only until the journal locks, or encrypted on this device<!-- drive -->, or encrypted in your journal for all your devices<!-- /drive -->. It is never in a backup. Lookleaf also counts your requests and what they cost, encrypted and on this device only.</p></section>
+<!-- drive -->
+<section><h2>Google Drive, if you connect it</h2>
+<p>Lookleaf saves your journal in your own Google Drive, in the folder <span translate="no">OpenDoers › Lookleaf</span>. It can only see files it made or that you chose for it.</p>
+<p>Notes, conversations, About Me, trends, ratings and settings are always encrypted, and so is your OpenAI key if you sync it. For photos in the Journal you choose. Ordinary pictures can be opened by anyone who gets into your Google account, and their file names hold the date of the look. Encrypted photos can only be opened with Lookleaf and your password, and their names hold no date.</p>
+<p>Some things stay readable for that account even so: when a file was saved, how large it is, and random numbers that say which files belong together.</p>
+<p>A small OpenDoers service helps with Google sign-in. It passes your sign-in to Google and gives the access back to this browser, together with the email address and the ID of your Google account. Lookleaf shows the address and uses the ID to stay with the same account. The service stores none of this and does not see your files. To stay connected, Lookleaf keeps the address, the ID and an encrypted access ticket in your journal on this device, and the service uses the ticket to renew the access.</p>
+<p>You can turn off sync in Settings and remove Lookleaf from your Google account at any time.</p></section>
+<!-- /drive -->
+<section><h2>Deleting</h2>
+<p>Deleting a look removes it from this device.<!-- drive --> With sync on, it also goes from Google Drive and your other devices, once they sync. In Settings you can choose the Drive Trash for photo files instead.<!-- /drive --> Nobody can recall backups you downloaded or what was already sent to OpenAI.</p></section>
+<section><h2>What is not collected</h2>
+<p>This version has no analytics and no advertising. The company that hosts the site receives ordinary connection data, such as your IP address.</p></section>
+</main>
+</body>
+</html>

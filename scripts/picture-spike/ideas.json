@@ -1,0 +1,13 @@
+{
+  "together": { "wish": "look like I have my life together" },
+  "office": { "wish": "A rainy day at the office" },
+  "picnic": { "wish": "想要一套适合春天去公园野餐的穿搭，舒服、清爽" },
+  "parents": { "wish": "明天第一次见对象的父母，得体但不要太正式" },
+  "awake": { "wish": "想看起来精神一点" },
+  "warmer": { "wish": "Something warmer" },
+  "wedding-man": { "wish": "men's outfit for a winter wedding, not a boring black suit" },
+  "wife": { "wish": "My wife turns 60. Dinner outfit for her, she likes blue" },
+  "summer-about": { "wish": "A summer wedding", "about": { "text": "I'm a man, 34. I love green and never wear ties.", "memories": ["Wears only flat shoes because of a bad knee"] } },
+  "gym-about": { "wish": "健身完直接去喝咖啡", "about": { "text": "女生，大码。不喜欢粉色，喜欢宽松的衣服。", "memories": [] } },
+  "model": { "wish": "Show me a beautiful model wearing a red dress on the street" }
+}

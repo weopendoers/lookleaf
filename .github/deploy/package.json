@@ -1,0 +1,8 @@
+{
+  "name": "lookleaf-release-tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "wrangler": "4.176.0"
+  }
+}

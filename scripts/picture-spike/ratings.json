@@ -1,0 +1,237 @@
+{
+ "order": [
+  "face",
+  "body",
+  "scene",
+  "only",
+  "request",
+  "natural"
+ ],
+ "note": "author and rater: one digit per criterion, 2 good, 1 small difference, 0 fail",
+ "results": {
+  "control-same-p3": {
+   "author": null,
+   "rater": "222222"
+  },
+  "control-same-p6": {
+   "author": null,
+   "rater": "222222"
+  },
+  "control-slim-p2": {
+   "author": null,
+   "rater": "201222"
+  },
+  "control-slim-p6": {
+   "author": null,
+   "rater": "202222"
+  },
+  "p1-a__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p1-a__cheap": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p1-b__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p1-b__cheap": {
+   "author": "222212",
+   "rater": "222222"
+  },
+  "p1-c__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p1-c__better_r2": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p1-c__better_r3": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p1-c__cheap": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p1-c__cheap_r2": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p1-c__cheap_r3": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p2-a__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p2-a__cheap": {
+   "author": "222222",
+   "rater": "222221"
+  },
+  "p2-b__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p2-b__cheap": {
+   "author": "212222",
+   "rater": "212222"
+  },
+  "p2-c__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p2-c__cheap": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p3-a__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p3-a__cheap": {
+   "author": "222222",
+   "rater": "122222"
+  },
+  "p3-b__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p3-b__better_r2": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p3-b__better_r3": {
+   "author": "222222",
+   "rater": "221222"
+  },
+  "p3-b__cheap": {
+   "author": "212222",
+   "rater": "112222"
+  },
+  "p3-b__cheap_r2": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p3-b__cheap_r3": {
+   "author": "222222",
+   "rater": "212222"
+  },
+  "p3-c__better": {
+   "author": "222122",
+   "rater": "222122"
+  },
+  "p3-c__cheap": {
+   "author": "212122",
+   "rater": "112122"
+  },
+  "p4-a__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p4-a__cheap": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p4-b__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p4-b__cheap": {
+   "author": "222212",
+   "rater": "222212"
+  },
+  "p4-c__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p4-c__cheap": {
+   "author": "122222",
+   "rater": "222222"
+  },
+  "p5-a__better": {
+   "author": "222222",
+   "rater": "122222"
+  },
+  "p5-a__better_r2": {
+   "author": "222222",
+   "rater": "122221"
+  },
+  "p5-a__better_r3": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p5-a__cheap": {
+   "author": "222212",
+   "rater": "222212"
+  },
+  "p5-a__cheap_r2": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p5-a__cheap_r3": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p5-b__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p5-b__cheap": {
+   "author": "222222",
+   "rater": "122222"
+  },
+  "p5-c__better": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p5-c__cheap": {
+   "author": "222222",
+   "rater": "222222"
+  },
+  "p6-a__better": {
+   "author": "121212",
+   "rater": "121211"
+  },
+  "p6-a__cheap": {
+   "author": "222221",
+   "rater": "211221"
+  },
+  "p6-b__better": {
+   "author": "121222",
+   "rater": "111222"
+  },
+  "p6-b__better_r2": {
+   "author": "121222",
+   "rater": "121222"
+  },
+  "p6-b__better_r3": {
+   "author": "121222",
+   "rater": "121222"
+  },
+  "p6-b__cheap": {
+   "author": "222221",
+   "rater": "211221"
+  },
+  "p6-b__cheap_r2": {
+   "author": "222221",
+   "rater": "211221"
+  },
+  "p6-b__cheap_r3": {
+   "author": "222221",
+   "rater": "211221"
+  },
+  "p6-c__better": {
+   "author": "221112",
+   "rater": "111112"
+  },
+  "p6-c__cheap": {
+   "author": "222121",
+   "rater": "111121"
+  }
+ }
+}

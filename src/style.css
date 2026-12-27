@@ -1,0 +1,270 @@
+/* The shared look. docs/design.md explains it. Each folder in screens/ has its
+   own file for the rest and uses these tokens, never colors of its own. */
+/* optional: a page starts with the font or stays with the one of the device, so
+   that text is never hidden for long and never jumps. index.html loads it early. */
+@font-face { font-family: "Bodoni Moda"; src: url("./bodoni-moda.woff2") format("woff2"); font-display: optional; }
+:root {
+  color-scheme: light;
+  /* Color. test/design.test.mjs checks the contrast of every pair in use. */
+  --paper: #ffffff; --card: #ffffff; --note: #f2f5f3; --ink: #0e1412; --soft: #55605c;
+  --line: #d6ddd9; --edge: #707b77; /* edge: around fields, which need more contrast */
+  --accent: #005d66; --on-accent: #ffffff; --leaf: #1c7045; --maker: #176642; --sand: #f3c98b; --danger: #a3271f;
+  /* Type. Bodoni Moda has Latin letters. Then come similar ones on the device,
+     and serifs for Chinese, Japanese and Korean. */
+  --display: "Bodoni Moda", Didot, "Bodoni 72", "Bodoni MT", "Sitka Display", "Sitka", Georgia, "Songti SC", STSong, "Noto Serif CJK SC", "Noto Serif SC", SimSun, "Hiragino Mincho ProN", "Yu Mincho", AppleMyungjo, Batang, serif;
+  --text: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --huge: min(22vw, 7rem); --title: clamp(2.5rem, 11.5vw, 4rem); --heading: 1.7rem; --lead: 1.45rem; --small: 0.9rem;
+  /* Space and size. */
+  --side: 1.25rem; --top: 3.75rem; --bar: 3.5rem; --target: 2.75rem; --radius: 0;
+  /* Motion. */
+  --quick: 120ms; --calm: 260ms; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  font: 500 100%/1.5 var(--text); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* A tap shows itself, see below. */
+}
+/* theme.js sets the mode, from the device or as chosen. */
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --paper: #0e1312; --card: #171e1c; --note: #1b2321; --ink: #f1f4f2; --soft: #a7b2ad;
+  --line: #303a36; --edge: #84908b;
+  --accent: #72c6c0; --on-accent: #06211f; --leaf: #83c98f; --maker: #83c98f; --sand: #e3b978; --danger: #ff9d90;
+}
+/* The themes of theme.mjs change these four colors and nothing else. Any element
+   with data-theme gets them, such as a dot to choose a theme. Teal, the default,
+   repeats the colors above for its dot. */
+[data-theme="teal"] { --accent: #005d66; --on-accent: #ffffff; --note: #f2f5f3; --sand: #f3c98b; }
+[data-theme="berry"] { --accent: #8f1d63; --on-accent: #ffffff; --note: #f9f1f5; --sand: #ecb3cf; }
+[data-theme="cobalt"] { --accent: #1f45b8; --on-accent: #ffffff; --note: #f1f4fb; --sand: #b3c5f3; }
+[data-theme="camel"] { --accent: #7d4e12; --on-accent: #ffffff; --note: #f8f4ec; --sand: #dfbb85; }
+[data-theme="ink"] { --accent: #0e1412; --on-accent: #ffffff; --note: #f3f4f4; --sand: #b7bebb; }
+:is([data-mode="dark"], [data-mode="dark"] *)[data-theme="teal"] { --accent: #72c6c0; --on-accent: #06211f; --note: #1b2321; --sand: #e3b978; }
+:is([data-mode="dark"], [data-mode="dark"] *)[data-theme="berry"] { --accent: #eda0d0; --on-accent: #33091f; --note: #261c22; --sand: #c587a6; }
+:is([data-mode="dark"], [data-mode="dark"] *)[data-theme="cobalt"] { --accent: #9db8ff; --on-accent: #0a1740; --note: #1b202c; --sand: #8a9fd4; }
+:is([data-mode="dark"], [data-mode="dark"] *)[data-theme="camel"] { --accent: #e0b27a; --on-accent: #2b1a05; --note: #25201a; --sand: #b98f56; }
+:is([data-mode="dark"], [data-mode="dark"] *)[data-theme="ink"] { --accent: #f1f4f2; --on-accent: #0e1312; --note: #202322; --sand: #8b9490; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; padding-bottom: calc(var(--bar) + 1rem + env(safe-area-inset-bottom)); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 400; font-synthesis: none; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: var(--title); line-height: 1.04; letter-spacing: -0.02em; }
+h1:focus { outline: none; }
+h2 { font-size: var(--heading); line-height: 1.15; letter-spacing: -0.01em; }
+h3 { font-size: 1rem; }
+strong { font-weight: 700; }
+a { color: inherit; font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; }
+.lead { font: 400 var(--lead)/1.3 var(--display); }
+
+/* The shell: name and settings above, two tabs below. On a wide screen the tabs move up. */
+#bar, main, #update { width: 100%; max-width: 62rem; margin-inline: auto; padding-inline: max(var(--side), env(safe-area-inset-left)) max(var(--side), env(safe-area-inset-right)); }
+#bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; min-height: calc(var(--top) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+#bar > .row { flex: 1 1 6.5rem; flex-wrap: nowrap; justify-content: flex-end; gap: 0.3rem; }
+/* The lockup from src/brand.mjs. The logo belongs to the link of the name,
+   beside both lines. The link to OpenDoers has its own line below the name.
+   The widths in vw keep it on a small phone with large text, also in wide letters. */
+.brand { --mark: min(2.6rem, 20vw); position: relative; top: 0.15rem; display: grid; justify-items: start; align-content: center; min-height: var(--mark); padding-left: calc(var(--mark) * 0.87 + 0.5rem); }
+.brand a { text-decoration: none; }
+.home { display: flex; align-items: center; min-height: 1.55rem; font: 400 min(1.5rem, 14vw)/1 var(--display); letter-spacing: -0.01em; }
+.home img { position: absolute; left: 0; top: 50%; width: auto; height: var(--mark); transform: translateY(-50%); }
+.credit { display: flex; align-items: center; gap: 0.3rem; min-height: 1.5rem; color: var(--maker); font-size: min(0.75rem, 6.4vw); font-weight: 500; line-height: 1; white-space: nowrap; }
+.credit::before { content: ""; flex: none; width: 1.35em; height: 0.93em; background: var(--maker); -webkit-mask: url("./opendoers.svg") center / contain no-repeat; mask: url("./opendoers.svg") center / contain no-repeat; }
+main { padding-block: 0.5rem 2rem; }
+/* The demo says so all the time. */
+#demo { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 0.75rem; padding: env(safe-area-inset-top) max(var(--side), env(safe-area-inset-right), 50% - 31rem + var(--side)) 0 max(var(--side), env(safe-area-inset-left), 50% - 31rem + var(--side)); border-top: 3px solid var(--sand); background: var(--note); font-size: var(--small); line-height: 1.25; }
+#demo span { flex: 1; color: var(--soft); }
+:root:has(#demo:not([hidden])) { scroll-padding-top: 4rem; }
+#tabs { position: fixed; inset: auto 0 0; z-index: 1; display: flex; border-top: 1px solid var(--ink); background: var(--paper); padding-bottom: env(safe-area-inset-bottom); }
+#tabs button { position: relative; flex: 1; min-height: var(--bar); border: 0; padding-inline: 0; background: none; color: var(--soft); font: 400 min(1.35rem, 10vw)/1 var(--display); }
+#tabs [aria-current] { color: var(--ink); }
+#tabs [aria-current]::before { content: ""; position: absolute; inset: -1px 0 auto; height: 4px; background: var(--accent); }
+.gear { width: var(--target); margin-right: -0.6rem; }
+.gear[aria-current] { color: var(--accent); }
+/* app/toast.mjs finds the place on a phone. */
+#toast { position: fixed; inset: var(--at, auto) var(--side) auto; margin-inline: auto; z-index: 2; width: fit-content; max-width: 30rem; padding: 0.7rem 1rem; background: var(--ink); color: var(--paper); pointer-events: none; }
+#toast:empty { display: none; }
+
+.screen, .entry, .stack, form, section, fieldset, dialog[open] { display: grid; gap: 1rem; }
+.screen { gap: 1.25rem; }
+.screen > *, .entry > *, .stack > *, form > *, section > * { min-width: 0; }
+.entry { max-width: 28rem; margin: 0 auto; }
+section { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+form, .screen > p, section > :is(p, .field, .stack), .screen > .stack { max-width: 34rem; }
+.screen > button, form > button, section > button, .stack > button { justify-self: start; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.between { justify-content: space-between; }
+/* From edge to edge on a phone. */
+.bleed { margin-inline: calc(-1 * var(--side)); }
+.empty { display: grid; justify-items: start; gap: 0.75rem; padding-block: 1rem; }
+.empty > p:first-child { font: 400 var(--lead)/1.3 var(--display); }
+.hint { color: var(--soft); font-size: 0.95rem; }
+.notice { padding: 0.85rem 1rem 0.9rem; border-top: 3px solid var(--sand); background: var(--note); }
+#update { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-block: 0.6rem; }
+.problem { color: var(--danger); font-weight: 600; }
+.problem.calm { color: inherit; }
+
+/* The icons of icons.css. A class on a button or a link puts one before its text,
+   and it stays when run() changes the text. Without a text, set an aria-label. */
+[class*="i-"]::before, .back::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+@media (forced-colors: active) { [class*="i-"]::before, .back::before { forced-color-adjust: none; background: ButtonText; } }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; padding: 0.6rem min(1.15rem, 5vw); border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--paper); font-weight: 600; line-height: 1.25; cursor: pointer; transition: background-color var(--quick), color var(--quick); }
+button:disabled { opacity: 0.55; cursor: default; }
+button.primary { background: var(--ink); color: var(--paper); }
+button.danger { border-color: var(--danger); color: var(--danger); }
+button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -3px var(--accent); }
+/* An action in the text: underlined, without a frame. */
+button.quiet { min-height: var(--target); padding-inline: 0; border-color: transparent; background: none; text-decoration: underline 1.5px; text-underline-offset: 0.3em; }
+.between > button.quiet:last-child { min-width: var(--target); justify-content: flex-end; }
+/* With an icon it needs no line. */
+button.quiet:is([class*="i-"], .back, .sync) { gap: 0.4rem; text-decoration: none; }
+button.quiet[class*="i-"]:not(.gear)::before { width: 1.25rem; height: 1.25rem; }
+/* Color says it, never a box behind the words. Only for a real mouse: on a touch
+   screen a hover stays after the tap. */
+@media (hover: hover) and (pointer: fine) {
+  a:hover, button:not(:disabled, .danger):hover, #tabs button:hover { color: var(--accent); }
+  button:not(:disabled, .danger):hover { border-color: var(--accent); }
+  button.quiet:hover { border-color: transparent; }
+  button.primary:not(:disabled):hover { background: var(--accent); color: var(--on-accent); }
+  button.danger:hover, .credit:hover { text-decoration: underline 1.5px; text-underline-offset: 0.3em; }
+}
+a:active, button:not(:disabled):active { opacity: 0.7; }
+button.back { justify-self: start; margin-bottom: -0.75rem; }
+.sync { color: var(--soft); font-size: 0.85rem; font-weight: 500; line-height: 1.2; text-align: left; }
+.sync::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--leaf); }
+.sync.alert { color: var(--danger); font-weight: 600; }
+.sync.alert::before { background: var(--danger); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.brand a:focus-visible { outline-width: 2px; outline-offset: -1px; } /* The two are close together. */
+
+/* A quiet button with an icon and one to three words, for what people use often. */
+button.act { min-height: var(--target); padding: 0.5rem 0.9rem; border: 1px solid var(--line); background: var(--note); gap: 0.5rem; }
+button.act::before { width: 1.25rem; height: 1.25rem; }
+/* Several with equal widths, in more rows with large text. In .tall the icon stands above the word. */
+.acts { --least: 8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--least)), 1fr)); gap: 0.5rem; }
+.acts.tall { --least: 4rem; }
+.acts > button { padding-inline: 0.4rem; }
+.acts.tall > button { flex-direction: column; justify-content: start; gap: 0.3rem; padding: 0.6rem 0.2rem 0.5rem; font-size: 0.85rem; }
+.acts.tall > button::before { width: 1.5rem; height: 1.5rem; }
+
+/* A choice between two or three, such as Looks and Trends. The chosen one
+   has a frame. Filled with ink it would compete with the main button. */
+.switch { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; background: var(--note); }
+.switch button { flex: 1 1 auto; position: relative; min-height: var(--target); padding: 0.4rem 0.9rem; border-color: transparent; background: none; color: var(--soft); gap: 0.4rem; }
+.switch button::before { width: 1.25rem; height: 1.25rem; }
+.switch :is([aria-current], [aria-pressed="true"]) { border-color: var(--ink) !important; background: var(--paper); color: var(--ink) !important; box-shadow: none; }
+.switch button:focus-visible { z-index: 1; }
+h1 + .switch { margin-top: -0.25rem; }
+
+/* The rows of Settings: icon, name, value, and an arrow if a page opens. */
+.rows { gap: 0; max-width: 34rem; padding-top: 0.75rem; border: 0; }
+.rows > h2 { margin-bottom: 0.4rem; color: var(--soft); font: 700 var(--small)/1.4 var(--text); letter-spacing: 0; }
+.rows > p { padding-block: 0.6rem; }
+.rows > h2 + *, .rows:not(:has(> h2)) > :first-child { border-top: 1px solid var(--line); }
+.setting { display: flex; align-items: center; justify-content: flex-start; gap: 0.9rem; width: 100%; min-height: 3.25rem; padding: 0.4rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; font-weight: 500; line-height: 1.3; text-align: left; text-decoration: none; }
+.setting.danger { border-color: var(--line); }
+.setting > .name { display: grid; flex: 1 1 6rem; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.setting .hint { font-size: var(--small); }
+.setting > .value { max-width: 50%; color: var(--soft); text-align: right; overflow-wrap: anywhere; }
+.setting.opens::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin-inline: -0.2rem 0.2rem; border: solid var(--soft); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.setting.i-maker::before { background: var(--maker); }
+.setting > select { flex: 0 1 auto; min-width: 0; min-height: var(--target); padding: 0.4rem 0.5rem; border-color: transparent; color: var(--soft); text-align: right; }
+label.setting { cursor: pointer; }
+/* Round, because everybody knows this shape from the phone. */
+[role="switch"] { appearance: none; flex: none; position: relative; width: 2.9rem; height: 1.7rem; margin: 0; border-radius: 1rem; background: var(--edge); cursor: pointer; transition: background-color var(--quick); }
+[role="switch"]::before { content: ""; position: absolute; inset: 0.2rem auto auto 0.2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--paper); }
+[role="switch"]:checked { background: var(--accent); }
+[role="switch"]:checked::before { inset: 0.2rem 0.2rem auto auto; background: var(--on-accent); }
+[role="switch"]:disabled { opacity: 0.55; cursor: default; }
+@media (forced-colors: active) { [role="switch"] { appearance: auto; } [role="switch"]::before { content: none; } }
+
+.field { display: grid; gap: 0.35rem; }
+.field > label { font-weight: 600; }
+input:not([type="checkbox"], [type="radio"]), select, textarea { width: 100%; min-height: 3rem; padding: 0.6rem 0.75rem; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--paper); }
+:is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus-visible { border-color: var(--accent); outline-width: 2px; outline-offset: 0; }
+[aria-invalid="true"] { border-color: var(--danger) !important; }
+::placeholder { color: var(--soft); opacity: 1; }
+.with-show { position: relative; }
+.with-show input { padding-right: 4.5rem !important; }
+.with-show .show { position: absolute; inset: 0 0 0 auto; padding-inline: 0.75rem; text-decoration: none; }
+input[type="file"] { padding-block: 0.6rem; }
+::file-selector-button { margin-right: 0.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline 1.5px; text-underline-offset: 0.3em; }
+input[type="date"], select { width: auto; justify-self: start; }
+textarea { resize: vertical; }
+.check { grid-template-columns: 1.5rem 1fr; gap: 0 0.6rem; align-items: center; }
+.check > label { order: 1; min-height: var(--target); padding-block: 0.625rem; font-weight: 500; }
+.check > .hint { order: 2; grid-column: 2; margin-top: -0.5rem; }
+.check > input { width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--accent); }
+fieldset { margin: 0; padding: 0; border: 0; gap: 0.25rem; }
+legend { padding: 0; font-weight: 600; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; border-bottom: 1px solid var(--line); cursor: pointer; font-weight: 600; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; content: "+" / ""; font: 400 1.6rem/1 var(--text); }
+[open] > summary::after { content: "–"; content: "–" / ""; }
+details { max-width: 34rem; }
+details[open] { display: grid; gap: 1rem; }
+details > ul { padding-left: 1.2rem; }
+
+.picture { position: relative; isolation: isolate; overflow: hidden; background: var(--note); }
+.picture img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.picture img:not([src]) { visibility: hidden; }
+.picture.missing::after { content: attr(data-missing); position: absolute; inset: 0; display: grid; place-content: center; padding: 0.75rem; text-align: center; color: var(--soft); font-size: var(--small); }
+
+/* A corner cut out of a photo, for a date, a letter, a mark or a button. It
+   sits at the bottom left. Add .top or .end to move it, and .big or .accent.
+   .picture is isolated, so that no notch lies over a sticky bar. */
+.notch { position: absolute; inset: auto auto 0 0; z-index: 1; display: grid; place-items: center; min-width: var(--target); min-height: var(--target); padding: 0 0.65rem; border: 0; background: var(--paper); color: var(--ink); font: 400 1.6rem/1 var(--display); }
+.notch.top { inset: 0 auto auto 0; }
+.notch.end { inset: auto 0 0 auto; }
+.notch.top.end { inset: 0 0 auto auto; }
+.notch.big { padding: 0.35rem 1rem 0 0.9rem; font-size: 4rem; letter-spacing: -0.03em; }
+.notch.accent { background: var(--accent); color: var(--on-accent); font: 700 0.95rem/1 var(--text); }
+
+dialog { width: min(28rem, calc(100vw - 2rem)); padding: 1.5rem var(--side) var(--side); border: 0; border-radius: var(--radius); color: inherit; background: var(--card); }
+dialog::backdrop { background: rgb(6 12 10 / 0.55); }
+/* The list of more() in ui.mjs. It sits beside its button, which stays free. */
+.more-menu { position: fixed; margin: 0; padding: 0.35rem 0; width: max-content; min-width: min(11rem, 80vw); max-width: calc(100vw - 16px); overflow: auto; border: 1.5px solid var(--ink); }
+.more-menu[open] { gap: 0; }
+.more-menu::backdrop { background: none; }
+.more-menu button { justify-content: flex-start; padding-inline: 1rem 1.5rem; border: 0; background: none; text-align: left; font-weight: 500; }
+.more-menu :focus-visible { outline-offset: -3px; }
+.words { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Before a journal is open the lockup is the cover, so it leaves the bar. */
+body:has(.welcome, .unlock) #bar { justify-content: center; padding-top: calc(3vh + env(safe-area-inset-top)); }
+body:has(.welcome, .unlock) .brand { --mark: min(5.5rem, 26vw); flex: 0 1 28rem; top: 0; }
+body:has(.welcome, .unlock) .home { font-size: min(15.5vw, 4.5rem); letter-spacing: -0.035em; }
+body:has(.welcome, .unlock) .credit { font-size: min(var(--small), 5vw); }
+.welcome { gap: 0.8rem; }
+.welcome h1, .unlock h1 { font-size: 2.2rem; }
+.unlock { padding-top: 4vh; }
+/* The cover takes the room that is left. What to do is below, near the thumb. */
+body:has(.welcome) { display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom); }
+body:has(.welcome) #bar { flex: 1 0 auto; max-width: none; padding-block: calc(1.5rem + env(safe-area-inset-top)) 1.5rem; background: var(--note); }
+body:has(.welcome) main { padding-block: 1.75rem 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Nothing slides: a button must stay where it is while somebody taps it.
+     The start does not fade either, so its main button is never grey. */
+  .screen, dialog[open], #toast:not(:empty) { animation: appear var(--calm) var(--ease); }
+  dialog[open]::backdrop { animation: appear var(--calm); }
+}
+@keyframes appear { from { opacity: 0; } }
+
+@media (min-width: 48rem) {
+  body { padding-bottom: 2rem; }
+  main { padding-block: 1.5rem 3rem; }
+  .bleed { margin-inline: 0; }
+  #tabs { position: absolute; inset: 0 auto auto 50%; transform: translateX(-50%); gap: 2rem; border: 0; background: none; }
+  #tabs [aria-current]::before { inset: auto 0 0.5rem; height: 3px; }
+  #tabs button { min-height: var(--top); padding-inline: 0; }
+  #toast { inset: auto 1.5rem 1.5rem auto; margin: 0; }
+  /* The cover on the left, what to do on the right. */
+  body:has(.welcome) { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; padding: 0; }
+  body:has(.welcome) #update { grid-column: 1 / -1; }
+  body:has(.welcome) #bar { grid-row: 1 / 3; min-height: 100dvh; padding: 2rem; }
+  body:has(.welcome) .brand { --mark: min(11rem, 13vw); flex: none; }
+  body:has(.welcome) .home { font-size: min(8.5rem, 9vw); }
+  body:has(.welcome) .credit { font-size: 1.1rem; }
+  body:has(.welcome) main { grid-row: 1 / 3; grid-column: 2; align-self: center; padding: 2rem 4rem; }
+  .welcome h1 { font-size: 3rem; }
+  .unlock { padding-top: 10vh; }
+}

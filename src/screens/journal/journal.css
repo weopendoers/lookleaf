@@ -1,0 +1,150 @@
+/* On a phone everything follows one below the other. */
+.journal-side, .journal-main { display: contents; }
+.journal-side > *, .journal-main > * { min-width: 0; }
+.journal-main > button { justify-self: start; }
+.journal-main > .stack > button { flex-wrap: wrap; max-width: 100%; } /* "Go to September 2026" with very large text */
+/* The headline of the Journal: a month with its year, and the way to others. */
+/* The longest name and its year fit in one line on a narrow phone, so that nothing moves between May and September. With very large text the year goes below. */
+.month-head h1 { font-size: min(var(--title), 11.3vw); }
+.year { font: 500 1.05rem/1.2 var(--text); letter-spacing: 0; color: var(--soft); }
+.month-steps { display: flex; flex: none; margin-left: auto; margin-right: -0.6rem; }
+.step { width: var(--target); padding: 0; }
+.step[aria-disabled="true"] { opacity: 0.3; cursor: default; }
+.month { gap: 0 0.6rem; min-height: 0; padding: 0; border: 0; font: inherit; letter-spacing: inherit; text-align: left; text-decoration: none !important; flex-wrap: wrap; align-items: baseline; justify-content: start; }
+.month::after { content: ""; align-self: center; width: 0.6rem; height: 0.6rem; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+/* What belongs together stands close, so that the calendar has the room. */
+.journal { gap: 0.5rem; }
+.slim { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 0 0.5rem; padding: 0 0.75rem; }
+.slim p { flex: 1 1 8.5rem; padding-block: 0.2rem; font-size: var(--small); line-height: 1.3; }
+.slim > button { flex: none; font-size: var(--small); }
+/* In its corner, so that it never gets a line of its own. */
+.slim:has(> .i-close) { padding-right: var(--target); }
+.slim > .i-close { position: absolute; inset: 0 0 auto auto; width: var(--target); }
+/* On a very narrow phone the words are enough, and Search stays beside them. */
+@media (max-width: 22rem) { .tools .switch button::before { content: none; } }
+.tools > button { border: 0; padding-inline: 0; min-width: var(--target); }
+/* In reach above the tabs. At the end it has a place of its own, so it hides nothing. */
+.add-bar { order: 1; position: sticky; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); z-index: 1; display: grid; margin-inline: calc(-1 * var(--side)); padding: 0.4rem var(--side); background: var(--paper); }
+
+/* The calendar. Seven columns to the edges of the phone. */
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; padding-bottom: 1px; border-top: 1px solid var(--line); }
+.names { border: 0; padding-bottom: 0.3rem; color: var(--soft); font-size: var(--small); font-weight: 600; text-align: center; }
+.day { position: relative; isolation: isolate; display: block; width: 100%; min-height: 0; padding: 0; border: 0; aspect-ratio: 3 / 4; background: none; }
+.blank .day { aspect-ratio: 1; }
+/* From the head down. A tall photo loses more of the floor than of the top. */
+.day .picture { height: 100%; aspect-ratio: auto !important; }
+.day .picture img { object-fit: cover; object-position: 50% 15%; }
+.day .picture:not(.missing):has(img[src])::before { display: none; }
+/* A photo that takes long. Most are there before this shows. */
+.day .picture:not(.missing)::before { position: absolute; inset: 0; margin: auto; color: var(--soft); opacity: 0; animation: late 0.3s 0.4s forwards; }
+.day::before, .day .picture::before { max-width: 100%; } /* also with very large text */
+@keyframes late { to { opacity: 0.5; } }
+.day .picture.missing::before { position: absolute; inset: 0; margin: auto; color: var(--soft); }
+.day .picture.missing::after { content: none; }
+/* In a narrow cell the count goes to a second line, and large text stops growing. */
+.day .notch { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.08rem; max-width: 100%; min-width: 0; min-height: 0; padding: 0.2rem min(0.2rem, 1.6vw) 0.1rem; font: 600 min(0.75rem, 4.6vw)/1.2 var(--text); font-variant-numeric: tabular-nums; }
+.day > .notch:first-child, .day.i-plus > .notch { background: none; color: var(--soft); }
+.day .notch .i-heart { display: flex; }
+.day .notch .i-heart::before { width: min(0.6rem, 4vw); height: min(0.6rem, 4vw); }
+.more-looks { color: var(--soft); }
+.day .notch.accent { padding: min(0.2rem, 1.2vw) min(0.3rem, 1.6vw); font-size: min(0.7rem, 4vw); }
+.day[aria-disabled="true"] { cursor: default; }
+.day[aria-disabled="true"]:active { opacity: 1; }
+.day[aria-current]::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 4px; background: var(--accent); }
+.day.i-plus::before { position: absolute; inset: 0; width: 0.8rem; height: 0.8rem; margin: auto; color: var(--soft); opacity: 0.6; }
+.day.i-plus:hover::before, .day.i-plus:focus-visible::before { color: var(--accent); opacity: 1; }
+.day.i-plus[aria-current]::before { width: 1.5rem; height: 1.5rem; color: var(--accent); opacity: 1; }
+.day[aria-current] > .notch { color: var(--accent); font-weight: 700; }
+.day:focus-visible { z-index: 2; outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--paper); }
+
+/* The list: months, and large photos in two columns on a phone. */
+.by-month { display: grid; gap: 2rem; }
+.by-month > section { padding: 0; border: 0; gap: 0.75rem; }
+.by-month h2 { scroll-margin-top: 5rem; }
+.by-month h2:focus { outline: none; }
+.looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3px; align-items: start; margin-inline: calc(-1 * var(--side)); }
+.look { display: grid; gap: 0.4rem; min-height: 0; padding: 0; border: 0; background: none; text-align: left; font-weight: 500; }
+.look > * { min-width: 0; }
+.look .picture { aspect-ratio: 3 / 4 !important; }
+.look .picture img { object-fit: cover; }
+.look .notch { grid-auto-flow: column; gap: 0.35rem; min-width: 2.25rem; min-height: 2.25rem; padding-inline: 0.5rem; }
+.look .notch.i-heart { padding: 0; }
+.look .notch.i-heart::before { width: 1.25rem; height: 1.25rem; }
+.excerpt { overflow: hidden; padding-inline: 0.5rem; color: var(--soft); font-size: var(--small); line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.look[aria-pressed="true"] { box-shadow: none; }
+.look[aria-pressed="true"] .picture::before { content: ""; position: absolute; inset: 0; z-index: 2; border: 4px solid var(--accent); }
+
+/* The search row stays in reach while scrolling. */
+.search { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; margin-inline: calc(-1 * var(--side)); padding: 0.5rem var(--side) 0.25rem; background: var(--paper); }
+.search input { flex: 1; min-width: 5rem; }
+/* One way to clear and close it is enough. */
+.search:has(.i-close) input::-webkit-search-cancel-button { display: none; }
+.search .i-close { width: var(--target); margin-right: -0.6rem; }
+.search .row { flex-basis: 100%; gap: 1.5rem; }
+
+/* On top of the screen. */
+.month-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: 0.5rem; }
+.month-list button { align-items: baseline; justify-content: space-between; gap: 0.3rem; padding-inline: 0.7rem; }
+.month-list .hint { font-size: var(--small); font-weight: 500; }
+.months { max-height: 80dvh; }
+.pick[open] { display: flex; flex-direction: column; gap: 0.5rem; width: min(48rem, 100vw); max-width: none; height: min(56rem, 100dvh); max-height: none; padding: max(1rem, env(safe-area-inset-top)) var(--side) max(0.75rem, env(safe-area-inset-bottom)); background: var(--paper); }
+.pick > .stack { flex: 1; align-content: start; overflow-y: auto; margin-inline: calc(-1 * var(--side)); padding: 0 var(--side) 1rem; }
+.pick > .row { flex-wrap: nowrap; }
+
+/* One look: the photo, with the day and the heart in its corners. */
+.look-place { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.look-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.look-stage { position: relative; }
+.look-stage:not(.several) { width: min(100% + 2 * var(--side), (100dvh - var(--top) - var(--bar) - 7.25rem) * var(--ratio)); }
+.look-stage > .notch.big { padding-inline: 1.25rem 1rem; }
+.look-stage > .i-back { width: 3.25rem; height: 3.25rem; }
+.photos .open { display: block; width: 100%; min-height: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.photos .open:focus-visible { outline-offset: -3px; }
+/* Several photos lie side by side, so the note stays close. */
+.several .photos { display: flex; gap: 3px; height: min(100dvh - var(--top) - var(--bar) - 7.25rem, 115vw); overflow-x: auto; scroll-snap-type: x mandatory; }
+.several .open { flex: none; width: auto; height: 100%; scroll-snap-align: center; }
+.several .open .picture { height: 100%; max-width: 88vw; }
+.several .open .picture img { object-fit: cover; }
+.date { font: 600 1.05rem/1.4 var(--text); letter-spacing: 0; }
+.date-row { flex-wrap: nowrap; }
+.note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ratings { display: grid; border-top: 1px solid var(--line); }
+.ratings button { flex-wrap: wrap; justify-content: start; gap: 0 0.6rem; min-height: 3.25rem; padding-inline: 0; border-width: 0 0 1px; border-color: var(--line); text-align: left; }
+.ratings strong { margin-left: auto; color: var(--accent); }
+.ratings .hint { flex-basis: 100%; font-size: var(--small); font-weight: 500; }
+
+.zoom[open] { display: grid; width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 0; background: var(--paper); }
+.zoom .area { overflow: auto; display: grid; width: 100vw; height: 100dvh; }
+.zoom .picture { margin: auto; background: none; cursor: zoom-in; }
+.zoom .large .picture { cursor: zoom-out; }
+.zoom .row { position: absolute; inset: env(safe-area-inset-top) 0 auto auto; gap: 0; }
+
+@media (min-width: 48rem) {
+  .looks { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.25rem 3px; margin-inline: 0; }
+  .day { aspect-ratio: 1; }
+  /* These days are wider than a photo, which keeps its shape. */
+  .day .picture { width: auto; max-width: 100%; aspect-ratio: 3 / 4 !important; margin-inline: auto; }
+  .day .notch { font-size: 0.95rem; padding: 0.25rem 0.45rem 0.15rem; }
+  .look-page { grid-template-columns: min(100% - 20.5rem, 80dvh * var(--ratio)) minmax(18rem, 24rem); gap: 2.5rem; align-items: start; }
+  .look-stage:not(.several) { width: auto; }
+  .add-bar { bottom: 0; margin-inline: 0; padding-inline: 0; }
+}
+/* The month and all that belongs to it on the left, the pictures on the right. */
+@media (min-width: 60rem) {
+  .journal { grid-template-columns: 18rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .journal-side { position: sticky; top: 1.5rem; display: grid; gap: 1.25rem; }
+  .journal-main { display: grid; gap: 1.25rem; }
+  .add-bar { order: 0; position: static; margin: 0; padding: 0; }
+  .journal .month-head h1 { font-size: 3.4rem; } /* September fits. */
+  .journal .year { display: block; }
+  .journal .month { display: grid; grid-template-columns: auto auto; }
+  .journal .month .year { grid-area: 2 / 1; }
+  .journal .search { position: static; margin: 0; padding: 0; }
+  /* Six weeks fit on the screen, with days up to the shape of a photo. */
+  .journal .day { aspect-ratio: auto; height: clamp(4.5rem, (100dvh - 9rem) / 6, 7.5rem); }
+  .journal .blank .day { height: 3.5rem; }
+}
+@media (max-width: 23rem) {
+  .month-head { gap: 0; }
+  .tools { flex-wrap: wrap; }
+}

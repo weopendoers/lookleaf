@@ -1,0 +1,74 @@
+/* Adding a look, and the photos while one is edited. */
+.add { max-width: none; }
+.photo-set, .own-day, .more { display: grid; gap: 0.5rem; min-width: 0; }
+.more { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: center; }
+.more .hint { flex-basis: 100%; }
+.more .hint:empty { display: none; }
+
+/* One photo is as large as the screen allows. Several lie side by side. */
+.shots { display: flex; gap: 2px; margin-inline: calc(-1 * var(--side)); }
+.several .shots { overflow-x: auto; scroll-snap-type: x proximity; }
+.shot { position: relative; flex: none; width: min(100%, 62dvh * var(--ratio)); margin-inline: auto; scroll-snap-align: center; }
+.several .shot { width: min(82%, 46dvh * var(--ratio)); margin-inline: 0; }
+.order:empty { display: none; }
+.remove:focus-visible { outline-offset: -4px; }
+
+/* A separate look for each photo: one below the other, each with its day. */
+.each .shots { display: grid; gap: 1rem; margin-right: 0; overflow: visible; }
+.each .shot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: center; width: auto; }
+.each .picture { width: min(100%, 40dvh * var(--ratio)); }
+.own-day input { min-width: 0; max-width: 100%; }
+
+/* Before the first photo. */
+.alone .more { flex-direction: column; justify-content: center; gap: 0.75rem; min-height: 48dvh; margin-inline: calc(-1 * var(--side)); background: var(--note); }
+.alone .more button { width: 14rem; }
+.alone .more .hint { flex: none; }
+.alone .tip { max-width: 17rem; text-align: center; }
+
+.beside { grid-template-columns: auto 1fr; align-items: center; gap: 0.75rem; }
+.add textarea { min-height: 4.5rem; }
+/* Always in reach, above the tabs. */
+.actions { position: sticky; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); z-index: 1; display: grid; gap: 0.5rem; margin-inline: calc(-1 * var(--side)); padding: 0.6rem var(--side); background: var(--paper); }
+.actions .row { gap: 0.5rem; }
+.actions button { flex: 1; padding-inline: 0.7rem; }
+.actions .primary { flex-grow: 2; }
+.asking { display: grid; gap: 0.5rem; }
+/* Before the first photo there is only room for a problem. */
+.actions:has(> .row[hidden]) { position: static; padding-block: 0; }
+
+/* Dark in both modes, so that nothing outshines the picture. */
+.camera[open] { display: block; width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 0; background: #000; color: #fff; }
+.camera video { width: 100%; height: 100%; object-fit: contain; }
+.camera video.mirror { transform: scaleX(-1); }
+.camera p { position: absolute; inset: 40% var(--side) auto; text-align: center; }
+.camera .row { position: absolute; inset: auto 0 env(safe-area-inset-bottom); display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; }
+.camera .row button { justify-self: start; border: 0; color: var(--ink); }
+.camera .row button:last-child { justify-self: end; }
+.camera .row .shutter { grid-column: 2; width: 4.5rem; height: 4.5rem; margin-bottom: 1.25rem; border: 4px solid #fff; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px #000; }
+.camera .shutter:disabled { opacity: 0.4; }
+
+/* On a phone the day stands next to the photo, and the note below them, so that
+   all of it is in view with Save. */
+@media (max-width: 47.99rem) {
+  .add:has(.photo-set:not(.alone, .several)) { grid-template-columns: minmax(0, 1fr) min(9.5rem, 50%); grid-template-rows: auto auto auto 1fr; column-gap: 1rem; }
+  .add:has(.photo-set:not(.alone, .several)) > * { grid-column: 1 / -1; }
+  .add > .photo-set:not(.alone, .several) { display: contents; }
+  .add .photo-set:not(.alone, .several) .shots { grid-area: 1 / 1 / 5 / 2; margin-right: 0; }
+  .add .photo-set:not(.alone, .several) .shot { width: min(100%, 40dvh * var(--ratio)); margin-inline: 0; }
+  .add .photo-set:not(.alone, .several) + * + .beside, .add .photo-set:not(.alone, .several) + .beside { grid-area: 1 / 2; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .add .photo-set:not(.alone, .several) ~ .beside + .hint { grid-area: 2 / 2; }
+  .add .photo-set:not(.alone, .several) .more { grid-area: 3 / 2; }
+  .add .photo-set:not(.alone, .several) .more button { text-align: left; }
+  .add .beside input { min-width: 0; max-width: 100%; padding-inline: 0.5rem; }
+  .several:not(.each) .shot { width: min(82%, 22dvh * var(--ratio)); }
+}
+
+/* The photo on the left, everything else on the right. */
+@media (min-width: 48rem) {
+  .add { grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: repeat(5, auto) 1fr; column-gap: 2.5rem; }
+  .add > * { grid-column: 2; }
+  .add > .photo-set { grid-area: 1 / 1 / 7 / 2; align-content: start; }
+  .shots, .alone .more { margin-inline: 0; }
+  .shot { width: min(100%, 66dvh * var(--ratio)); margin-inline: 0; }
+  .actions { grid-row: 6; top: 1rem; bottom: auto; align-self: start; margin: 0; padding: 0; }
+}

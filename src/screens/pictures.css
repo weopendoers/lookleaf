@@ -1,0 +1,75 @@
+/* Pictures by AI, and covering or cropping a photo. */
+
+/* In a list the photo is small, and so is the mark. */
+.notch.accent.small { min-width: 0; min-height: 0; padding: 0.25rem 0.4rem; font-size: 0.8rem; }
+
+/* What AI made is the answer, so it goes from edge to edge on a phone. The original
+   lies in the same place, and a button on the picture shows it. */
+.talk .made-by-ai { --high: max(16rem, 100dvh - 20.9rem); position: relative; isolation: isolate; display: grid; align-items: start; }
+.talk .made-by-ai .picture { width: 100%; height: min(100vw / var(--ratio), var(--high)); max-height: none; aspect-ratio: auto !important; }
+.made-by-ai .turn { font: 600 0.95rem/1 var(--text); }
+/* The result shows all this again, larger. */
+.wish:has(+ .answered .made-by-ai) :is(figure, .hint) { display: none; }
+@media (max-width: 47.99rem) {
+  .made-by-ai { margin-inline: calc(-1 * var(--side)); }
+  .made-by-ai figure { grid-area: 1 / 1; }
+  /* Still there, so that nothing has to load or move when it is shown. */
+  .made-by-ai .away { visibility: hidden; }
+  .talk .made-by-ai figcaption { padding-inline: var(--side); }
+  .made-by-ai .label { display: none; }
+  .made-by-ai.result + .made-tools > .original, .made-by-ai.originals + .made-tools > .made { display: none; }
+}
+@media (min-width: 48rem) {
+  .talk .made-by-ai { --high: max(16rem, 100dvh - 24rem); }
+  .talk .made-by-ai .picture { height: min(22rem / var(--ratio), var(--high)); }
+  .made-by-ai { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; }
+  .made-by-ai figure:only-child { max-width: min(22rem, var(--high) * var(--ratio)); }
+  .made-by-ai .turn, .made-by-ai figcaption { display: none; }
+}
+
+/* An open wish: the photo, the words, one button. Each has the whole width. */
+.chat-home:has(.wishing) h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* One thing at a time. “Cancel” leads back. */
+.chat-home:has(.wishing) .chat-bar { display: none; }
+.chat-home .wishing { --tall: clamp(6rem, 100dvh - 31.5rem, 40dvh); }
+@media (max-height: 44rem) { .chat-home .wishing { --tall: clamp(6rem, 100dvh - 32.5rem, 40dvh); } }
+.wishing .between strong { font-size: var(--heading); }
+.wishing .write { flex-direction: column; align-items: stretch; gap: 0.5rem; border: 0; }
+.wishing .write:focus-within { outline: none; }
+.wishing .write textarea { flex: none; padding-inline: 0.85rem; border: 1px solid var(--edge); }
+.wishing .write textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.wishing .write button { align-self: auto; border: 1.5px solid var(--ink); }
+.chat-home .wishing .write button.i-camera { display: none; } /* The large place does the same. */
+
+@media (max-width: 23rem) {
+  .wishing .between strong { font-size: 1.35rem; }
+  .wishing .ideas { flex-wrap: nowrap; overflow-x: auto; }
+  .wishing .ideas button { flex: none; padding-inline: 0.5rem; font-size: 0.8rem; }
+}
+
+/* All of it is seen at once on a phone, without scrolling: 375 x 664. */
+.wish-notice { margin-block: auto; }
+.wish-notice h2 { font-size: clamp(1.45rem, 6.4vw, var(--heading)); }
+.wish-notice .review-body { gap: 0.6rem; padding-block: 1.1rem 0.5rem; }
+.wish-notice .foot { padding-block: 0.25rem 1rem; }
+/* The two buttons stay side by side, so that more of the words above them is visible. */
+@media (max-width: 23rem) { .wish-notice .row { gap: 0.4rem; } .wish-notice .row button { padding-inline: 0.5rem; } }
+.wish-what { display: flow-root; }
+.wish-what p { margin: 0 0 0.5rem; }
+.wish-what .sent-pictures { float: left; margin: 0.25rem 1rem 0.25rem 0; }
+.wish-what .sent-pictures .picture { height: 7rem; max-width: 7rem; }
+
+/* The photo gets all the room that the words and buttons leave. */
+.photo-editor[open] { display: flex; flex-direction: column; gap: 0.6rem; width: min(60rem, 100vw); max-width: none; height: 100dvh; max-height: none; overflow: auto;
+  padding: calc(0.5rem + env(safe-area-inset-top)) var(--side) calc(0.75rem + env(safe-area-inset-bottom)); }
+.photo-editor > * { flex: none; }
+.photo-editor .quiet { min-width: var(--target); justify-content: flex-end; }
+.photo-editor .other { margin-left: auto; }
+.photo-editor .quiet:disabled { visibility: hidden; } /* nothing to undo yet */
+.photo-editor [role="status"] { font-weight: 600; }
+.photo-editor .room { flex: 1 0 12rem; display: grid; place-items: center; margin-inline: calc(-1 * var(--side)); background: var(--note); container-type: size; }
+.stage { position: relative; width: min(100cqw, 100cqh * var(--shape, 1)); touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.stage canvas { display: block; width: 100%; height: auto; }
+.selection { position: absolute; border: 2px solid var(--paper); outline: 2px solid var(--ink); background: color-mix(in srgb, var(--paper) 25%, transparent); pointer-events: none; }
+@media (max-width: 23rem) { .photo-editor .row { gap: 0.5rem; } .photo-editor .row button:not(.quiet) { padding-inline: 0.75rem; } }
+@media (min-width: 48rem) { .photo-editor[open] { height: min(60rem, calc(100dvh - 2rem)); padding-block: 1.25rem; } }

@@ -1,0 +1,69 @@
+/* Trends: standards, rating and the chart. */
+.trend-cards { display: grid; max-width: 34rem; }
+.trend-card { gap: 1rem; padding: 1rem 0; border: 0; border-top: 1px solid var(--line); text-align: left; }
+.trend-cards > :last-child { border-bottom: 1px solid var(--line); }
+.trend-card::before { order: 1; }
+.trend-name { flex: 1; display: grid; gap: 0.2rem; min-width: 0; overflow-wrap: anywhere; }
+.trend-name strong { font: 400 var(--heading)/1.15 var(--display); display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.trend-name .hint { font-weight: 400; }
+.trend-card svg { flex: none; }
+.trend-value { flex: none; display: grid; justify-items: center; min-width: 2.2rem; color: var(--soft); font-size: var(--small); font-weight: 400; line-height: 1.2; white-space: nowrap; }
+.trend-value span { color: var(--accent); font: 400 3rem/1 var(--display); }
+
+.trend-top .back { margin: 0; }
+.trend-delete { margin-top: 1rem; }
+h1.long { font-size: var(--heading); line-height: 1.15; letter-spacing: -0.01em; }
+h1.longer { font-size: var(--lead); line-height: 1.25; letter-spacing: 0; }
+.trend-panel { max-width: 34rem; }
+.trend-panel [role=status]:empty { position: absolute; }
+.trend-panel [role=status]:focus:not(:focus-visible), dialog h2:focus { outline: none; }
+.trend-panel progress { appearance: none; width: 100%; height: 4px; border: 0; background: var(--line); }
+.trend-panel ::-webkit-progress-bar { background: var(--line); }
+.trend-panel ::-webkit-progress-value { background: var(--accent); }
+.trend-panel ::-moz-progress-bar { background: var(--accent); }
+.trend-quote { overflow-wrap: anywhere; }
+
+.trend-chart { display: grid; gap: 1rem; }
+.trend-chart > * { min-width: 0; }
+.trend-plot { position: relative; min-width: 0; }
+.trend-plot svg { display: block; touch-action: manipulation; }
+.trend-plot text { fill: var(--soft); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.trend-grid { stroke: var(--line); stroke-width: 1; }
+.trend-average { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+.trend-steps { fill: none; stroke: var(--edge); stroke-width: 1.25; stroke-linejoin: round; pointer-events: none; }
+.trend-mark { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.many .trend-mark { fill: var(--edge); stroke-width: 1; }
+.trend-mark.old { fill: var(--paper); stroke: var(--soft); stroke-width: 1.5; }
+.trend-mark.chosen { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+.trend-mark.old.chosen { fill: var(--paper); stroke: var(--accent); }
+.trend-ring { pointer-events: none; }
+.trend-plot g:focus { outline: none; }
+.trend-plot svg:has(g:focus-visible) .chosen { stroke: var(--ink); stroke-width: 3; }
+.trend-tip { position: absolute; z-index: 1; display: grid; padding: 0.45rem 0.7rem; background: var(--ink); color: var(--paper); font-size: var(--small); line-height: 1.35; white-space: nowrap; pointer-events: none; }
+.trend-range { justify-self: end; min-height: var(--target); padding: 0; border: 0; color: var(--soft); font-size: var(--small); font-weight: 600; }
+.trend-legend { gap: 0.25rem 1rem; font-size: var(--small); }
+.trend-legend .row { gap: 0.35rem; }
+
+/* The look behind the chosen point. */
+.trend-photo { display: block; width: 100%; min-height: 0; padding: 0; border: 0; }
+.trend-photo .picture, .trend-look .picture { aspect-ratio: 3 / 4 !important; }
+:is(.trend-photo, .trend-look) .picture img { object-fit: cover; }
+.trend-picked { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.1rem; align-items: center; margin-left: calc(-1 * var(--side)); }
+.trend-about { display: grid; justify-items: start; gap: 0.3rem; overflow-wrap: anywhere; }
+.trend-figure { color: var(--soft); }
+.trend-figure span { color: var(--accent); font: 400 var(--huge)/0.9 var(--display); }
+.trend-meaning { font: 400 var(--lead)/1.2 var(--display); }
+
+.trend-looks .stack { max-width: none; gap: 0.4rem; }
+.trend-looks ul { display: grid; padding: 0; list-style: none; }
+.trend-looks li { display: grid; grid-template-columns: 4rem 1fr auto; gap: 0.25rem 0.8rem; align-items: center; padding-block: 0.6rem; border-top: 1px solid var(--line); }
+.trend-look { display: block; min-height: 0; padding: 0; border: 0; }
+.trend-look .picture.missing::after { content: "–"; }
+.trend-words { display: grid; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; }
+.trend-choices { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.trend-choices button { min-width: var(--target); padding-inline: 0.6rem; }
+@media (min-width: 48rem) {
+  .trend-chart { grid-template-columns: 24rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+  .trend-picked { margin-left: 0; }
+  .trend-looks ul { grid-template-columns: 1fr 1fr; column-gap: 2rem; align-items: start; }
+}

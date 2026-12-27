@@ -1,0 +1,43 @@
+{
+  "photoStyle": "Ordinary candid phone photo of a fictional adult who does not resemble any celebrity. Realistic skin texture, realistic everyday home or street clutter, slight phone-camera noise, not a studio or fashion shot. Full body visible from head to shoes. Fully clothed. No text or logos.",
+  "photos": {
+    "dev": "A white man aged 40 with a short brown beard and an average build, standing in an apartment hallway under a ceiling lamp, arms relaxed at his sides, wearing a navy crew-neck sweater, grey trousers and brown shoes.",
+    "p1": "Mirror selfie. An East Asian woman aged 34 with a slim build and shoulder-length black hair stands in front of a full-length bedroom mirror holding a phone at chest height, her whole face visible in the mirror. Unmade bed and a clothes rack behind her. She wears a white T-shirt, straight blue jeans and white sneakers. Soft morning window light.",
+    "p2": "A Black man aged 46 with a stocky, broad build, short greying hair and a moustache, standing on a city pavement in bright midday sun with hard shadows, one hand in his pocket, the other holding a paper coffee cup. He wears a light blue button-down shirt, beige chinos and brown loafers. Parked cars and shopfronts behind.",
+    "p3": "A white woman aged 63 with a large, full-figured build, short curly grey hair and visible wrinkles, standing in a living room beside a window, one hand on her hip, the other resting on a chair. She wears a green cardigan over a cream blouse, a long dark skirt and flat black shoes. Side light from the window, bookshelf and patterned rug.",
+    "p4": "A South Asian man aged 31, tall and lean with dark wavy hair and stubble, leaning with one shoulder against a brick wall, ankles crossed, arms loosely folded, head turned slightly to the side. Low golden evening sun from behind. He wears a grey hoodie, black jeans and black boots.",
+    "p5": "An androgynous Latino person aged 38 with a medium build, round glasses, a short dark undercut and a botanical line tattoo on the left forearm, sitting on an office chair turned to the camera, hands clasped on one knee. They wear a short-sleeved white shirt, charcoal trousers and dark sneakers. Cool fluorescent office light, desk and monitors behind.",
+    "p6": "A Middle Eastern woman aged 52 with a curvy build and long dark hair tied back, standing in a dim kitchen at night lit by one yellow bulb, looking tired, arms at her sides, photo slightly tilted. She wears a loose maroon sweater, black trousers and house slippers. Cluttered counter behind."
+  },
+  "degrade": { "p6": "scale=576:768,gblur=sigma=1.1,eq=brightness=-0.06:contrast=0.88,noise=alls=14:allf=t,scale=1152:1536" },
+  "edits": {
+    "dev-a": { "photo": "dev", "kind": "one garment", "ask": "Change the sweater to a dark green zip-up fleece jacket." },
+    "dev-b": { "photo": "dev", "kind": "whole outfit", "ask": "A charcoal suit with a white shirt, a dark tie and black leather shoes." },
+    "p1-a": { "photo": "p1", "kind": "one garment", "ask": "Change the T-shirt to a navy and white striped long-sleeved top." },
+    "p1-b": { "photo": "p1", "kind": "whole outfit", "ask": "A camel wool coat over a black turtleneck, dark grey wool trousers and black ankle boots." },
+    "p1-c": { "photo": "p1", "kind": "everyday words, Chinese", "ask": "明天要去见客户，想正式一点，但是别太老气，帮我换一身看看" },
+    "p2-a": { "photo": "p2", "kind": "one garment", "ask": "Change the chinos to dark blue jeans." },
+    "p2-b": { "photo": "p2", "kind": "whole outfit", "ask": "A navy suit, white shirt without a tie, and dark brown leather shoes." },
+    "p2-c": { "photo": "p2", "kind": "everyday words, English", "ask": "got a bbq at a friend's place this weekend, make me look relaxed but not sloppy" },
+    "p3-a": { "photo": "p3", "kind": "one garment", "ask": "Change the cardigan to a burgundy velvet blazer." },
+    "p3-b": { "photo": "p3", "kind": "whole outfit", "ask": "Comfortable walking clothes: a loose light grey T-shirt, a navy rain jacket, black jogging trousers and walking shoes." },
+    "p3-c": { "photo": "p3", "kind": "everyday words, Chinese", "ask": "周末外甥女结婚，我想穿得喜庆一点，又不要抢新娘的风头，换一套试试" },
+    "p4-a": { "photo": "p4", "kind": "one garment", "ask": "Change the hoodie to a brown leather jacket over a white T-shirt." },
+    "p4-b": { "photo": "p4", "kind": "whole outfit", "ask": "Winter clothes: a long dark green parka, a grey knitted scarf, thick black trousers and snow boots." },
+    "p4-c": { "photo": "p4", "kind": "everyday words, English", "ask": "first date tonight, nice restaurant, want to look like I tried but not too hard" },
+    "p5-a": { "photo": "p5", "kind": "one garment", "ask": "Change the shirt to a mustard yellow short-sleeved knitted polo." },
+    "p5-b": { "photo": "p5", "kind": "whole outfit", "ask": "Evening clothes: a black velvet dinner jacket, a black shirt, black tailored trousers and polished black shoes." },
+    "p5-c": { "photo": "p5", "kind": "everyday words, Chinese", "ask": "上班穿腻了，来点有颜色的，但是同事看了别觉得太夸张" },
+    "p6-a": { "photo": "p6", "kind": "one garment", "ask": "Change the sweater to a white cotton shirt with long sleeves." },
+    "p6-b": { "photo": "p6", "kind": "whole outfit", "ask": "A long-sleeved navy midi dress, opaque dark tights and low black heels." },
+    "p6-c": { "photo": "p6", "kind": "everyday words, English", "ask": "going out for my birthday dinner, something a bit dressy but I still want to be comfy and warm" }
+  },
+  "inspiration": {
+    "i1": "smart casual for a rainy autumn office day, I like earthy colours",
+    "i2": "想要一套适合春天去公园野餐的穿搭，舒服、清爽",
+    "i3": "men's outfit for a winter wedding, not a boring black suit",
+    "i4": "gym clothes that also look fine at the coffee shop after, plus size woman",
+    "i5": "五十多岁男士，周末逛美术馆，想要有点品味但不要太刻意",
+    "i6": "a bit 90s, a bit minimalist, for a concert"
+  }
+}

@@ -1,0 +1,117 @@
+name: Verify and release Lookleaf
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Full SHA of the commit on main to release
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# A newer push replaces the checks of an older one. A release is never cut off.
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && format('release-{0}', github.run_id) || format('verify-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24.13.0
+          package-manager-cache: false
+      - name: Check the approval
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: node .github/deploy/release.mjs approve
+      - run: npm run verify
+
+  # Three machines share the tests. The release needs all three. Each part runs to
+  # its end, so that one run names everything that fails.
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24.13.0
+          package-manager-cache: false
+      - name: Choose the browser tests
+        id: choose
+        env:
+          # Empty for a release, which runs all tests.
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node .github/deploy/affected.mjs
+      - if: steps.choose.outputs.run == 'true'
+        run: npm ci --prefix browser --ignore-scripts --no-audit --no-fund
+      - if: steps.choose.outputs.run == 'true'
+        run: npx --no-install playwright install --with-deps chromium
+        working-directory: browser
+      - if: steps.choose.outputs.run == 'true'
+        env:
+          LOOKLEAF_BROWSER_CHANNEL: ''
+          FILES: ${{ steps.choose.outputs.files }}
+          PART: ${{ matrix.part }}/${{ strategy.job-total }}
+        # The names come from affected.mjs. Without any, all tests run.
+        run: npm test --prefix browser -- --shard="$PART" $FILES
+
+  release:
+    needs: [unit, browser]
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'weopendoers/lookleaf' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor_id == '74220936' &&
+      github.triggering_actor == 'jaaack-wang' &&
+      github.run_attempt == '1' &&
+      inputs.approved_sha == github.sha
+    environment: production
+    concurrency:
+      group: lookleaf-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24.13.0
+          package-manager-cache: false
+      - run: npm ci --prefix .github/deploy --ignore-scripts --no-audit --no-fund
+      - name: Build the approved commit
+        env:
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+        run: npm run build
+      - name: Publish and compare the live site with the build
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PROJECT_NAME: ${{ vars.CLOUDFLARE_PROJECT_NAME }}
+        run: node .github/deploy/release.mjs publish
