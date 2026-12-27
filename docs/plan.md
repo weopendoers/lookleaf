@@ -57,7 +57,8 @@ Inside Chat: change the outfit in the person's own photo, or make an inspiration
 ### Access and keys
 
 - Works locally without an account, or with Google Drive sync.
-- OpenAI is the only provider in the first version, with the person's own key. The app uses one fixed model for questions and ratings and has no model setting. Remembering the key on this device and syncing it through Drive are two separate choices, both encrypted. Sync is off by default. Asking AI needs a connection. Everything else works offline.
+- After setup, capture, Journal, local backup and restore work offline. Drive sync, AI requests, starting the demo, loading demo photos and opening the privacy page need an internet connection.
+- OpenAI is the only provider in the first version, with the person's own key. The app uses one fixed model for questions and ratings and has no model setting. Remembering the key on this device and syncing it through Drive are two separate choices, both encrypted. Sync is off by default.
 
 ### Automatic lock and settings
 
@@ -66,8 +67,8 @@ Owner's decisions of 2026-12-26.
 - One switch, **Lock automatically**, on at first. Next to it the person types the time in whole minutes, 1 to 1440, starting at 2. There is no list of choices. Something that is no valid time is explained next to the field, and the last valid time stays in effect.
 - Off means never. The number is kept for later. The Lock button still works, closing the page still locks, and a refresh keeps the journal open. The page says that anyone using the unlocked device can open the journal.
 - An unfinished look or message survives a lock, whatever the choice.
-- Settings sync between a person's devices, each on its own, and the latest change wins. That includes the automatic lock, so turning it off turns it off everywhere, and the page says so. Open tabs follow without a reload.
-- Only what belongs to one device stays there: device unlock, the Google connection and whether sync is on, an AI key remembered only here, drafts, cached chat photos and AI usage records. [data.md](data.md#settings) lists every setting.
+- Each synced setting uses the latest change across devices. Turning off automatic lock turns it off everywhere, and the page says so. Open tabs follow without a reload.
+- The color theme and light or dark mode stay on each device. The [settings tables](data.md#settings) list what syncs and what stays local.
 - The AI key can sync too, encrypted, if the person turns that on. Off is the default. Turning it off or removing the key reaches every device. Downloaded backups never contain the key.
 
 ## Technical base

@@ -122,7 +122,7 @@ export async function syncOnce({ vault, store, cloud, folders, read = {}, signal
     if (!files.some(isCurrent)) {
       progress('journal')
       const { blob } = await vault.driveFile()
-      if (vault.journal !== journal) { again = true; continue }
+      if (vault.journal !== journal) continue
       const file = await cloud.upload({ name: DRIVE.app + ' ' + today() + ' ' + digest.slice(0, 8) + FILE_EXTENSION, parent: folders.journal, mimeType: FILE_TYPE,
         appProperties: label('journal-file', { journalId }) }, blob)
       files = [...files, file]

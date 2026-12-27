@@ -4,7 +4,7 @@ import { FOLDER_QUESTION, FOLDER_REASON } from '../drive/choices.mjs'
 import { chooseParent } from '../drive/choose-parent.mjs'
 import { chooseFolder, journalInTrash, restoreFolders, seesFolder } from '../drive/folders.mjs'
 import { listJournals } from '../drive/sync.mjs'
-import { button, choices, element, field, form, group, hint, input, problem, run, submit, timeText } from '../ui.mjs'
+import { button, choices, element, field, form, group, input, problem, run, submit, timeText } from '../ui.mjs'
 import { accountLine, keepFresh } from './google.mjs'
 
 // After Google sign-in in a browser without a journal. Opens the one in Drive,

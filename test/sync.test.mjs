@@ -35,6 +35,30 @@ test('one device stores the journal once and each photo once', async () => {
   assert.ok(cloud.google.log.every(entry => entry.method === 'GET'))
 })
 
+test('sync skips stale journal files when a note changes during preparation', async () => {
+  for (const edits of [0, 1, 5, 6]) {
+    const cloud = newDrive(), device = await firstDevice(cloud), id = await add(device, photo())
+    const { driveFile } = device.vault
+    let prepared = 0
+    device.vault.driveFile = async () => {
+      const file = await driveFile()
+      prepared++
+      if (prepared <= edits) await device.update((journal, clock) => writeNote(journal, clock, id, 'Edit ' + prepared))
+      return file
+    }
+    cloud.google.log.length = 0
+    await device.sync()
+    // With all six rounds interrupted, the next run picks up the edit.
+    if (edits === 6) {
+      assert.ok(cloud.google.log.every(entry => entry.method === 'GET'))
+      await device.sync()
+    }
+    assert.equal(prepared, edits + 1)
+    assert.equal(cloud.google.log.filter(entry => entry.method === 'POST').length, 2) // journal and photo
+    same(device, await nextDevice(cloud))
+  }
+})
+
 test('two devices exchange looks, edits and photos', async () => {
   const cloud = newDrive(), a = await firstDevice(cloud), first = photo(), second = photo()
   const id = await add(a, first)

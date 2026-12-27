@@ -39,7 +39,7 @@ function copy(t) {
 function pages(build, change = {}) {
   const seen = []
   async function send(url, options) {
-    const { origin, pathname } = new URL(url)
+    const { pathname } = new URL(url)
     seen.push(pathname)
     const context = { request: new Request(url, { method: options.method }), env: { GOOGLE_CLIENT_ID: client, GOOGLE_CLIENT_SECRET: 'fictional' } }
     let response

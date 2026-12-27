@@ -10,7 +10,7 @@ const add = (device, picture, fields = {}) => device.update((journal, clock) => 
 const same = (a, b) => assert.equal(canonical(a.vault.journal), canonical(b.vault.journal))
 
 // Three devices edit and sync in any order, with lost requests in between.
-test('random work on three devices always ends the same everywhere', async t => {
+test('random work on three devices always ends the same everywhere', async () => {
   for (let run = 1; run <= 12; run++) {
     let seed = run * 7919
     const random = max => { seed = seed * 1103515245 + 12345 & 0x7fffffff; return (seed >> 8) % max }

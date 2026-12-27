@@ -28,7 +28,7 @@ const IDEAS = { one: ['Fine for work?', 'Does it go together?'], many: ['Which o
 // conversation: null for a new one. sent(id) runs after the question is saved.
 // arrived() runs once what came from another screen is in the draft, or is done with.
 export function createComposer(app, { conversation = null, pictures, sent = () => {}, arrived = () => {} }) {
-  const { vault, store, signal, guard, hold, replies } = app
+  const { store, signal, guard, hold, replies } = app
   const copies = new Map(), urls = new Map()
   // Photos of the last question that stay out now, and those that are not on this device.
   const without = new Set(), lost = new Set()

@@ -1,6 +1,6 @@
 // The demo: the normal app with a sample journal that is never stored.
 import { expect, test } from '@playwright/test'
-import { PASSWORD, addLook, createJournal, fits, fitsNarrow, heading, lookAction, openSettings, picture, revision, shown, tab, unlock } from './helpers.mjs'
+import { PASSWORD, addLook, createJournal, fits, fitsNarrow, heading, lookAction, openSettings, revision, shown, tab, unlock } from './helpers.mjs'
 
 const strip = page => page.getByRole('region', { name: 'Demo' })
 // The calendar is the first view. Its headline is the month.
